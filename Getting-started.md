@@ -135,6 +135,10 @@ This is the file structure created after running that command:
 
 The `app.js` file is the starting point of your application. So you can start your application by running
 
+```
+node app
+```
+
 ## MVC
 
 The `app` directory is probably the one that you will use the most. It contains 3 subdirectories: `controllers`, `models` and `views`.
@@ -142,10 +146,6 @@ The `app` directory is probably the one that you will use the most. It contains 
 - `controllers` contains the code for your web controllers. By default you have code for common user authentication stuff and common functionality for a REST API.
 - `models` contains the database model definitions using `mongoose`. By default there is a `user` collection with fields already defined for authentication purposes.
 - `views` contains the `jade` templates to render HTML in your web application. There are some common jade templates prefixed with `_` for very common functionality and then by default some templates for user+password authentication.
-
-```
-node app
-```
 
 ## Routes
 
