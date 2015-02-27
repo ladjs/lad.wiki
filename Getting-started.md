@@ -2,6 +2,8 @@
 
 Eskimo applications use `mongodb` as main database and `redis` to store session data. So you should have `mongodb` and `redis` installed and running when runnnig an eskimo application.
 
+Eskimo has been tested on Linux and MacOSX. If you are using Windows you should create a virtual machine using the `Vagrantfile` generated when an eskimo application is created.
+
 ## Open Source libraries used
 
 Eskimo uses many open source libraries such as:
