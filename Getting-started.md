@@ -167,7 +167,7 @@ When a eskimo application starts it runs all the files located at `appname/etc/i
 
 ## Electrolyte
 
-This is the library used for dependency injection. For many js files you will see a similar structure:
+This is the library used for dependency injection. For many js files you will see a similar structure to this one:
 
 ```
 exports = module.exports = function(Model1, Model2, settings, logger) {
@@ -182,3 +182,7 @@ exports['@require'] = [
 ];
 
 ```
+
+When a file with this structure is invoked using `electrolyte` it will inject all the dependencies defined in `exports['@require']` and will pass them to the function defined as `module.exports`. This way you don't have to `require` manually every dependency.
+
+As you can see in the example you can inject any model object defined in the `models` directory or you can also get a reference to the `settings` object (that will contain all the configuration loaded using the `config.js` and `loca.js` files) or a `logger` object to log things in your application.
