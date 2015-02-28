@@ -134,7 +134,7 @@ Project.findOne(query, function(err, project) {
 
 If you are returning objects in a web controller using `res.json(objects)` you can define which fields are present in the output and which ones not. For example if you are returning an array of users you will probably want not to return all the information since there could be private information of the user in some fields. Eskimo includes the `mongoose-json-select` plugin that let you define which fields should be ignored when returning a JSON response in your REST API. Take a look for example to what the `User` data model ignores:
 
-```
+```javascript
 User.plugin(jsonSelect, '-salt -hash -reset_token -reset_at');
 ```
 
@@ -142,7 +142,7 @@ User.plugin(jsonSelect, '-salt -hash -reset_token -reset_at');
 
 Virtual fields are fields that data model object have but that are not stored in mongodb. A good example is the default `User` data object:
 
-```
+```javascript
 User.virtual('full_name').get(function() {
   var user = this;
   return util.format('%s %s', user.name, user.surname);
