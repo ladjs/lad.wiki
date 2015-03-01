@@ -145,7 +145,7 @@ node app
 
 The `app` directory is probably the one that you will use the most. It contains 3 subdirectories: `controllers`, `models` and `views`.
 
-- `controllers` contains the code for your web controllers. By default you have code for common user authentication stuff and common functionality for a REST API.
+- `controllers` contains the code for your web controllers. By default you have code for common user authentication stuff and common functionality for a REST API. Learn more about [[controllers|Controllers]]
 - `models` contains the database model definitions using `mongoose`. By default there is a `user` collection with fields already defined for authentication purposes. Learn more about [[data model objects|Data-model-objects]]
 - `views` contains the `jade` templates to render HTML in your web application. There are some common jade templates prefixed with `_` for very common functionality and then by default some templates for user+password authentication.
 
