@@ -157,6 +157,8 @@ Eskimo creates a `routes` directory with files that match URL patterns with web 
 
 In the `test` directory you will find some example code for creating unit tests.
 
+Learn more about [[how to test HTTP requests|Testing-HTTP-requests]].
+
 ## Configuration
 
 Inside the `boot` directory you will find a `config.js`. If you run your application with `NODE_ENV` set to something (such as `development`, `test` or `production`) then eskimo will load the `config.js` file and will try to find the configuration for that environment (loading the `default` section first).
