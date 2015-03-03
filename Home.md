@@ -32,7 +32,7 @@ To create a new eskimo application first install eskimo with `npm install eskimo
 eskimo create appname
 ```
 
-`appname` will be used as directory name.
+`appname` will be used as directory name. Right after creating your eskimo application please read the `Readme.md` generated to finish the setup of the application.
 
 This is the file structure created after running that command:
 
