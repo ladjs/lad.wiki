@@ -151,7 +151,22 @@ The `app` directory is probably the one that you will use the most. It contains 
 
 ## Routes
 
-Eskimo creates a `routes` directory with files that match URL patterns with web controllers.
+Eskimo creates a `routes` directory with files that match URL patterns with web controllers. A simple routes file is like follows:
+
+```javascript
+exports = module.exports = function(IoC) {
+
+  var app = this;
+  var controller = IoC.create('controllers/items');
+
+  app.get('/items', controller.list);
+  app.get('/items/:id', controller.show);
+
+};
+
+exports['@require'] = [ '$container' ];
+exports['@singleton'] = true;
+```
 
 ## Testing
 
