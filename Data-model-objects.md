@@ -69,6 +69,15 @@ var Project = new mongoose.Schema({
 });
 ```
 
+In order to let mongoose know when a nested field has changed you will need to mark it as modified first using `obj.markModified(field)`. For example:
+
+```javascript
+project.stats.teammates++
+project.markModified('stats')
+project.save(function(err) {
+  // ...
+})
+```
 
 ## Querying
 
