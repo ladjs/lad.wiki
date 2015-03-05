@@ -153,4 +153,39 @@ Instead of concatenating `name` and `surname` all over the code, this creates a 
 
 ## Static methods
 
+With mongoose you can also add methods to your data model schemas. This is useful for repetitive tasks. For example imagine that you have a `Stat` schema to store statistics and you need to use it in several parts of the application with a similar functionality: find a stats object for a given criteria, update it if exists incrementing a metric or create a new object if there was no stats object for that criteria. This could be an example:
+
+```javascript
+Stat.statics.increment = function(criteria, callback) {
+  var stats = this
+  stats.findOne(criteria, function(err, stat) {
+    if (err) return callback(err)
+    if (!stat) {
+      // create a new one...
+    } else {
+      // update this one...
+    }
+  })
+})
+```
+
+And you can use this method like this everywhere you want:
+
+```javascript
+Stat.increment({ key:'projects-created' }, callback)
+```
+
 ## Hooks
+
+Mongoose objects allow you to define hooks to do something before or after some event in the life cycle of an object/document. For example you can do something before an object is saved. You can use `this` to access the properties of the object and you can even use `this.isNew` to know if the object is being inserted or updated.
+
+```javascript
+Project.pre('save', function(next) {
+  if (this.isNew) {
+    this.apiKey = require('crypto').randomBytes(32).toString('hex');
+  }
+  next();
+})
+```
+
+You can learn more about hooks [in the mongoose documentation](http://mongoosejs.com/docs/middleware.html)
